@@ -11,7 +11,7 @@ needed.
 | --- | --- |
 | `AppxManifest.xml` | Package manifest with placeholder identity values, `runFullTrust`, an optional startup task (off by default) and an `osb-bridge.exe` app execution alias. |
 | `logo-master.png` | 2048x2048 render of `assets/favicon.svg`, the source for all package icons. |
-| `Assets/` | Generated icons: Square44x44Logo (scales and target sizes 16-256, plated/unplated), Square71x71Logo, Square150x150Logo, Square310x310Logo, Wide310x150Logo, StoreLogo, and `StoreTile300x300.png` for the Store listing. |
+| `Assets/` | Generated icons: Square44x44Logo (scales and target sizes 16-256, plated/unplated), Square71x71Logo, Square150x150Logo, Square310x310Logo, Wide310x150Logo, StoreLogo, and `StoreTile300x300.png` and `StoreLogo300x300.png` for the Store listing. |
 | `build-msix.ps1` | Windows build script (Go build, `makepri`, `makeappx`). |
 
 Regenerate the icons after changing the logo:
@@ -50,8 +50,9 @@ packaging\msix\build-msix.ps1 -PackageVersion 1.0.2.0 -Arch x64,arm64
 Or run the **Store MSIX** GitHub Actions workflow (`.github/workflows/store-msix.yml`)
 and download the `osb-bridge-msix-unsigned` artifact. It contains
 `osb-bridge-<version>-x64.msix`, `osb-bridge-<version>-arm64.msix`,
-`osb-bridge-<version>.msixupload` and `SHA256SUMS-msix.txt`. Upload the
-`.msixupload` on the submission's Packages page.
+`osb-bridge-<version>.msixbundle`, `osb-bridge-<version>.msixupload` and
+`SHA256SUMS-msix.txt`. The upload contains the single bundle, which includes
+both architectures. Upload the `.msixupload` on the submission's Packages page.
 
 Without the identity values the workflow builds a test package that still has
 the placeholders; Partner Center rejects such a package, so fill them in before
