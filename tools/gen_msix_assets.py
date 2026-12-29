@@ -95,8 +95,16 @@ def main():
             p = os.path.join(OUT, name)
             if not os.path.exists(p):
                 bad.append("missing " + name)
-            elif open(p, "rb").read() != data:
-                bad.append("differs " + name)
+            else:
+                # Compare decoded pixels and size, not PNG bytes: different Pillow
+                # or zlib versions can encode the same image differently.
+                try:
+                    have = Image.open(p).convert("RGBA")
+                    want = Image.open(io.BytesIO(data)).convert("RGBA")
+                    if have.size != want.size or have.tobytes() != want.tobytes():
+                        bad.append("differs %s (committed %s, regenerated %s)" % (name, have.size, want.size))
+                except Exception as e:  # unreadable file
+                    bad.append("unreadable %s (%s)" % (name, e))
         extra = sorted(set(os.listdir(OUT)) - set(files)) if os.path.isdir(OUT) else []
         bad += ["unexpected " + e for e in extra]
         if bad:

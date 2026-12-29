@@ -82,6 +82,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check --quiet pillow
           python tools/gen_msix_assets.py --check
+          python -c "import PIL; print('Pillow', PIL.__version__)"
 
       - name: Validate manifest XML
         shell: pwsh
