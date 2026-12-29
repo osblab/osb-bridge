@@ -78,3 +78,4 @@ a higher version.
   message box instead of failing silently.
 - Wired Ethernet mode uses Npcap if the user installed it separately. Npcap is
   not bundled. Wi-Fi/NAT mode needs no driver.
+
