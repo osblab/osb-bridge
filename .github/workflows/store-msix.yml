@@ -69,6 +69,9 @@ jobs:
       - name: Test
         shell: bash
         run: |
+          # The Windows runner checks files out with CRLF line endings, which gofmt
+          # reports as unformatted. Normalise to LF before checking.
+          sed -i 's/\r$//' *.go
           test -z "$(gofmt -l .)" || { echo "gofmt needed:"; gofmt -l .; exit 1; }
           go vet ./...
           GOOS=windows go vet ./...
