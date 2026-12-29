@@ -27,4 +27,5 @@ Thumbs.db
 # MSIX packaging output
 /dist-msix/
 *.msix
+*.msixbundle
 *.msixupload

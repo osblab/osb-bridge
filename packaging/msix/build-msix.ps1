@@ -3,7 +3,8 @@
 # Runs on Windows with the Windows SDK (makeappx.exe and makepri.exe), for
 # example a GitHub windows-latest runner. Produces, in the output folder:
 #   osb-bridge-<version>-<arch>.msix        one package per architecture
-#   osb-bridge-<version>.msixupload        zip of the packages, for Partner Center
+#   osb-bridge-<version>.msixbundle        bundle of all architecture packages
+#   osb-bridge-<version>.msixupload        zip of the bundle, for Partner Center
 #
 # The package is intentionally unsigned: the Microsoft Store re-signs MSIX
 # packages after certification.
@@ -91,9 +92,9 @@ foreach ($a in $Arch) {
   $manifest.Save($writer)
   $writer.Close()
 
-  # Visual assets (everything except the 300x300 Store listing tile).
+  # Visual assets (everything except the 300x300 Store listing logos).
   Get-ChildItem (Join-Path $here "Assets") -Filter *.png |
-    Where-Object { $_.Name -ne "StoreTile300x300.png" } |
+    Where-Object { $_.Name -notin @("StoreTile300x300.png", "StoreLogo300x300.png") } |
     Copy-Item -Destination (Join-Path $layout "Assets")
 
   # Tray executable, same reproducible flags as the release workflow.
@@ -116,17 +117,27 @@ foreach ($a in $Arch) {
   Write-Host "built $pkg"
 }
 
-# .msixupload is a zip that contains the .msix packages.
+# Bundle every architecture so the Store delivers the right package to each PC.
+$bundleDir = Join-Path $out "bundle"
+New-Item -ItemType Directory -Path $bundleDir | Out-Null
+$packages | Copy-Item -Destination $bundleDir
+$bundle = Join-Path $out "osb-bridge-$PackageVersion.msixbundle"
+& $makeappx bundle /d $bundleDir /p $bundle /bv $PackageVersion /o
+if ($LASTEXITCODE -ne 0) { throw "makeappx bundle failed" }
+Remove-Item $bundleDir -Recurse -Force
+Write-Host "built $bundle"
+
+# .msixupload is a zip that contains the single .msixbundle.
 $stage = Join-Path $out "upload"
 New-Item -ItemType Directory -Path $stage | Out-Null
-$packages | Copy-Item -Destination $stage
+Copy-Item $bundle -Destination $stage
 $zip = Join-Path $out "osb-bridge-$PackageVersion.zip"
 Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip -Force
 $upload = Join-Path $out "osb-bridge-$PackageVersion.msixupload"
 Move-Item $zip $upload -Force
 Remove-Item $stage -Recurse -Force
 
-Get-ChildItem $out -File | Where-Object { $_.Extension -in @(".msix", ".msixupload") } | ForEach-Object {
+Get-ChildItem $out -File | Where-Object { $_.Extension -in @(".msix", ".msixbundle", ".msixupload") } | ForEach-Object {
   $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
   "$h  $($_.Name)"
 } | Set-Content (Join-Path $out "SHA256SUMS-msix.txt")

@@ -120,12 +120,45 @@ jobs:
             Get-Content "$dest\AppxManifest.xml" | Select-String "Identity|PublisherDisplayName|StartupTask|runFullTrust|ExecutionAlias"
           }
 
+      - name: Verify Store upload bundle
+        shell: bash
+        run: |
+          python - <<'PY'
+          import glob, io, os, zipfile
+          import xml.etree.ElementTree as ET
+
+          uploads = glob.glob("dist-msix/*.msixupload")
+          assert len(uploads) == 1, uploads
+          with zipfile.ZipFile(uploads[0]) as upload:
+              entries = upload.namelist()
+              assert len(entries) == 1 and entries[0].endswith(".msixbundle"), entries
+              data = upload.read(entries[0])
+          with open(os.path.join("dist-msix", entries[0]), "rb") as f:
+              assert f.read() == data, "uploaded bundle differs from standalone bundle"
+          with zipfile.ZipFile(io.BytesIO(data)) as bundle:
+              text = bundle.read("AppxMetadata/AppxBundleManifest.xml")
+              root = ET.fromstring(text)
+              identity = next(e for e in root if e.tag.endswith("}Identity"))
+              packages = [e for e in root.iter() if e.tag.endswith("}Package")]
+              assert sorted(p.get("Architecture") for p in packages) == ["arm64", "x64"]
+              for p in packages:
+                  with zipfile.ZipFile(io.BytesIO(bundle.read(p.get("FileName")))) as msix:
+                      app = ET.fromstring(msix.read("AppxManifest.xml"))
+                  inner = next(e for e in app if e.tag.endswith("}Identity"))
+                  for field in ("Name", "Publisher", "Version"):
+                      assert identity.get(field) == inner.get(field), (field, identity.attrib, inner.attrib)
+                  assert p.get("Architecture") == inner.get("ProcessorArchitecture")
+                  assert p.get("Version") == inner.get("Version")
+              print(text.decode("utf-8-sig"))
+          PY
+
       - name: Upload unsigned MSIX artifact
         uses: actions/upload-artifact@v4
         with:
           name: osb-bridge-msix-unsigned
           path: |
             dist-msix/*.msix
+            dist-msix/*.msixbundle
             dist-msix/*.msixupload
             dist-msix/SHA256SUMS-msix.txt
           if-no-files-found: error

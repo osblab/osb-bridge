@@ -76,6 +76,7 @@ def build_all():
     for s, f in SCALES.items():
         files["Wide310x150Logo.scale-%d.png" % s] = png_bytes(wide(master, int(math.floor(WIDE[0] * f + 0.5)), int(math.floor(WIDE[1] * f + 0.5))))
     files["StoreTile300x300.png"] = png_bytes(square(master, 300))
+    files["StoreLogo300x300.png"] = files["StoreTile300x300.png"]
     return files
 
 
