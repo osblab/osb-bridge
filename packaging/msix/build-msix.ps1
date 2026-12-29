@@ -126,7 +126,7 @@ $upload = Join-Path $out "osb-bridge-$PackageVersion.msixupload"
 Move-Item $zip $upload -Force
 Remove-Item $stage -Recurse -Force
 
-Get-ChildItem $out -File | ForEach-Object {
+Get-ChildItem $out -File | Where-Object { $_.Extension -in @(".msix", ".msixupload") } | ForEach-Object {
   $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
   "$h  $($_.Name)"
 } | Set-Content (Join-Path $out "SHA256SUMS-msix.txt")
