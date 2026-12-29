@@ -31,7 +31,6 @@ on:
   push:
     branches:
       - store-msix
-      - "store-msix"
     paths:
       - "packaging/msix/**"
       - "tools/gen_msix_assets.py"

@@ -81,7 +81,7 @@ foreach ($a in $Arch) {
   $identity.SetAttribute("Version", $PackageVersion)
   $identity.SetAttribute("ProcessorArchitecture", $a)
   $manifestText = $manifest.OuterXml
-  if (-not $AllowPlaceholders -and $manifestText -match 'OSB_STORE_') {
+  if (-not $AllowPlaceholders -and $manifestText -match 'Placeholder') {
     throw "Manifest still contains identity placeholders. Set OSB_STORE_IDENTITY_NAME, OSB_STORE_PUBLISHER and OSB_STORE_PUBLISHER_DISPLAY_NAME, or pass -AllowPlaceholders for a test build."
   }
   $settings = New-Object System.Xml.XmlWriterSettings

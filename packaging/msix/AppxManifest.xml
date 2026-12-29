@@ -5,9 +5,9 @@
   The three identity values below are placeholders. Before building the package
   that is uploaded to Partner Center, replace them with the exact values from
   Partner Center > OSB Bridge > Product management > Product identity:
-    OSB_STORE_IDENTITY_NAME             -> Package/Identity/Name
-    CN=OSB_STORE_PUBLISHER_PLACEHOLDER  -> Package/Identity/Publisher (looks like CN=XXXXXXXX-XXXX-...)
-    OSB_STORE_PUBLISHER_DISPLAY_NAME    -> Package/Properties/PublisherDisplayName
+    OSBStoreIdentityNamePlaceholder     -> Package/Identity/Name
+    CN=OSBStorePublisherPlaceholder  -> Package/Identity/Publisher (looks like CN=XXXXXXXX-XXXX-...)
+    OSBStorePublisherDisplayNamePlaceholder -> Package/Properties/PublisherDisplayName
   Values are case-sensitive. packaging/msix/build-msix.ps1 can substitute them
   from the OSB_STORE_IDENTITY_NAME, OSB_STORE_PUBLISHER and
   OSB_STORE_PUBLISHER_DISPLAY_NAME environment variables or workflow inputs.
@@ -25,14 +25,14 @@
   IgnorableNamespaces="uap uap3 uap10 desktop rescap">
 
   <Identity
-    Name="OSB_STORE_IDENTITY_NAME"
-    Publisher="CN=OSB_STORE_PUBLISHER_PLACEHOLDER"
+    Name="OSBStoreIdentityNamePlaceholder"
+    Publisher="CN=OSBStorePublisherPlaceholder"
     Version="1.0.2.0"
     ProcessorArchitecture="x64" />
 
   <Properties>
     <DisplayName>OSB Bridge</DisplayName>
-    <PublisherDisplayName>OSB_STORE_PUBLISHER_DISPLAY_NAME</PublisherDisplayName>
+    <PublisherDisplayName>OSBStorePublisherDisplayNamePlaceholder</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <Description>Connects simulated ESP32 and Raspberry Pi Pico W circuits in Open Source Box to your local network.</Description>
   </Properties>

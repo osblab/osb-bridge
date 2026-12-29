@@ -29,9 +29,9 @@ management** > **Product identity** and copy these three values exactly
 
 | Partner Center field | Manifest location | Placeholder |
 | --- | --- | --- |
-| Package/Identity/Name | `Identity/@Name` | `OSB_STORE_IDENTITY_NAME` |
-| Package/Identity/Publisher | `Identity/@Publisher` | `CN=OSB_STORE_PUBLISHER_PLACEHOLDER` |
-| Package/Properties/PublisherDisplayName | `Properties/PublisherDisplayName` | `OSB_STORE_PUBLISHER_DISPLAY_NAME` |
+| Package/Identity/Name | `Identity/@Name` | `OSBStoreIdentityNamePlaceholder` |
+| Package/Identity/Publisher | `Identity/@Publisher` | `CN=OSBStorePublisherPlaceholder` |
+| Package/Properties/PublisherDisplayName | `Properties/PublisherDisplayName` | `OSBStorePublisherDisplayNamePlaceholder` |
 
 Pass them as environment variables with the same names, or store them as GitHub
 repository variables so the **Store MSIX** workflow uses them.
