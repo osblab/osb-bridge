@@ -686,16 +686,17 @@ func main() {
 		fmt.Println("osb-bridge", version)
 		return
 	}
+	setupStoreLogging()
 	host, _, err := net.SplitHostPort(*addr)
 	if err != nil || (host != "127.0.0.1" && host != "localhost" && host != "::1") {
-		fmt.Fprintln(os.Stderr, "osb-bridge only listens on loopback (127.0.0.1)")
+		showStartupError("osb-bridge only listens on loopback (127.0.0.1)")
 		os.Exit(2)
 	}
 	a := newApp()
 	a.adapter, a.forceNAT = *ad, *nat
 	ln, err := net.Listen("tcp", *addr)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "cannot listen on", *addr, err)
+		showStartupError(fmt.Sprintf("OSB Bridge could not start on %s: %v\n\nIf OSB Bridge is already running, look for its icon in the system tray.", *addr, err))
 		os.Exit(1)
 	}
 	fmt.Printf("osb-bridge %s listening on http://%s\n", version, *addr)

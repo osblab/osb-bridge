@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MSIX package manifest for OSB Bridge (Microsoft Store submission).
+
+  The three identity values below are placeholders. Before building the package
+  that is uploaded to Partner Center, replace them with the exact values from
+  Partner Center > OSB Bridge > Product management > Product identity:
+    OSBStoreIdentityNamePlaceholder     -> Package/Identity/Name
+    CN=OSBStorePublisherPlaceholder  -> Package/Identity/Publisher (looks like CN=XXXXXXXX-XXXX-...)
+    OSBStorePublisherDisplayNamePlaceholder -> Package/Properties/PublisherDisplayName
+  Values are case-sensitive. packaging/msix/build-msix.ps1 can substitute them
+  from the OSB_STORE_IDENTITY_NAME, OSB_STORE_PUBLISHER and
+  OSB_STORE_PUBLISHER_DISPLAY_NAME environment variables or workflow inputs.
+
+  Package version: the first part must not be 0 and the fourth part must be 0
+  (reserved for the Store), so app version 0.2.0 is packaged as 1.0.2.0.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 uap10 desktop rescap">
+
+  <Identity
+    Name="OSBStoreIdentityNamePlaceholder"
+    Publisher="CN=OSBStorePublisherPlaceholder"
+    Version="1.0.2.0"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>OSB Bridge</DisplayName>
+    <PublisherDisplayName>OSBStorePublisherDisplayNamePlaceholder</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>Connects simulated ESP32 and Raspberry Pi Pico W circuits in Open Source Box to your local network.</Description>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Capabilities>
+    <!-- Required for a packaged desktop (Win32) app running at medium integrity. -->
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+
+  <Applications>
+    <Application
+      Id="OSBBridge"
+      Executable="osb-bridge.exe"
+      EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="OSB Bridge"
+        Description="Connects simulated ESP32 and Raspberry Pi Pico W circuits in Open Source Box to your local network."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile
+          Wide310x150Logo="Assets\Wide310x150Logo.png"
+          Square310x310Logo="Assets\Square310x310Logo.png"
+          Square71x71Logo="Assets\Square71x71Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- Optional "start when I sign in". Off by default; the user turns it on in
+             Settings > Apps > Startup or Task Manager > Startup apps. -->
+        <desktop:Extension Category="windows.startupTask" Executable="osb-bridge.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="OSBBridgeStartup" Enabled="false" DisplayName="OSB Bridge" />
+        </desktop:Extension>
+        <!-- Lets users start the console options from a terminal as "osb-bridge.exe". -->
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="osb-bridge.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap3:AppExecutionAlias>
+            <desktop:ExecutionAlias Alias="osb-bridge.exe" />
+          </uap3:AppExecutionAlias>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>
