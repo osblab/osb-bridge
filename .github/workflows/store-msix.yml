@@ -142,7 +142,7 @@ jobs:
               packages = [e for e in root.iter() if e.tag.endswith("}Package")]
               assert sorted(p.get("Architecture") for p in packages) == ["arm64", "x64"]
               for p in packages:
-                  with zipfile.ZipFile(io.BytesIO(bundle.read(p.get("Name")))) as msix:
+                  with zipfile.ZipFile(io.BytesIO(bundle.read(p.get("FileName")))) as msix:
                       app = ET.fromstring(msix.read("AppxManifest.xml"))
                   inner = next(e for e in app if e.tag.endswith("}Identity"))
                   for field in ("Name", "Publisher", "Version"):
