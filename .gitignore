@@ -1,0 +1,25 @@
+# Build output
+/dist/
+/build/
+*.exe
+*.exe~
+osb-bridge-linux
+osb-bridge-linux-*
+osb-bridge-darwin-*
+SHA256SUMS.txt
+
+# Go
+*.test
+*.out
+coverage.*
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local environment files (never commit secrets)
+.env
+.env.*
