@@ -23,3 +23,8 @@ Thumbs.db
 # Local environment files (never commit secrets)
 .env
 .env.*
+
+# MSIX packaging output
+/dist-msix/
+*.msix
+*.msixupload
